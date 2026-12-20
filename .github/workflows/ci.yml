@@ -1,0 +1,30 @@
+name: CI - Validación del Portafolio
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Verificar archivos críticos y rutas
+        run: |
+          test -f index.html
+          test -f assets/css/style.css
+          test -f assets/js/script.js
+          test -f assets/docs/cv-ian-herrera-bermudez.pdf
+          test -f netlify.toml
+          echo "Todos los archivos críticos existen."
+
+      - name: Validar sintaxis de JavaScript
+        run: node --check assets/js/script.js
+
+      - name: Validar estructura HTML
+        run: npx --yes htmlhint index.html
