@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portafolio de Ian Herrera Bermudez — Ingeniería en Sistemas Computacionales, Cloud DevOps y Blue Team." />
+  <title>Ian Herrera | Cloud DevOps & Blue Team</title>
+
+  <!-- Tipografías técnicas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Hoja de estilos modular -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <!-- Script modular con defer para no bloquear el renderizado -->
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#inicio" class="logo">
+        <span class="prompt">&gt;_</span> ian.herrera
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#experiencia">Experiencia</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="hero container">
+      <div class="hero-text">
+        <p class="status-badge">
+          <span class="dot"></span> Disponible para roles Jr. / Intern en DevOps &amp; Blue Team
+        </p>
+        <h1>Ian Herrera Bermudez</h1>
+        <p class="subtitle">Ingeniería en Sistemas Computacionales · Cloud DevOps &amp; Ciberseguridad Defensiva</p>
+        <p class="bio">
+          Automatizo infraestructura en Linux, diseño flujos CI/CD y resuelvo incidentes en entornos corporativos.
+          Enfocado en construir sistemas observables, seguros y fáciles de mantener.
+        </p>
+        <div class="hero-actions">
+          <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+          <a href="assets/docs/CV_Ian_Herrera.pdf" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">Descargar CV</a>
+          <a href="https://github.com/ianherreraber-eng" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://linkedin.com/in/ian-herrera-bermudez-28a716209" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+
+      <!-- TERMINAL INTERACTIVA -->
+      <div class="terminal-window" aria-label="Terminal interactiva de perfil">
+        <div class="terminal-header">
+          <span class="term-dot red"></span>
+          <span class="term-dot yellow"></span>
+          <span class="term-dot green"></span>
+          <span class="term-title">ian@homelab:~</span>
+        </div>
+        <div class="terminal-body" id="terminal-output">
+          <p class="term-line muted">Bienvenido. Escribe <span class="accent">help</span> para ver los comandos disponibles.</p>
+        </div>
+        <form class="terminal-input-row" id="terminal-form" autocomplete="off">
+          <label for="terminal-input" class="prompt">$</label>
+          <input type="text" id="terminal-input" placeholder="whoami, stack, projects, clear..." aria-label="Comando de terminal" />
+        </form>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos" class="section container">
+      <div class="section-header">
+        <h2>Proyectos Destacados</h2>
+        <div class="filter-bar" role="group" aria-label="Filtrar proyectos">
+          <button class="filter-btn active" data-filter="all">Todos</button>
+          <button class="filter-btn" data-filter="devops">Linux / DevOps</button>
+          <button class="filter-btn" data-filter="dev">Software / Datos</button>
+          <button class="filter-btn" data-filter="web">Web / CI-CD</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projects-grid">
+        <article class="card project-card" data-category="devops" data-project="homelab">
+          <span class="tag">Linux · Docker · Blue Team</span>
+          <h3>Home Lab &amp; Hardening en Linux</h3>
+          <p>Automatización de respaldos, auditoría inicial de sistema, contenedores Docker y endurecimiento de SSH en servidor dedicado.</p>
+          <button class="btn-link open-modal" data-project="homelab">Ver arquitectura y código →</button>
+        </article>
+
+        <article class="card project-card" data-category="dev" data-project="datacore">
+          <span class="tag">C# · Estructuras de Datos</span>
+          <h3>DataCore Engine v4.0</h3>
+          <p>Motor de base de datos en memoria con listas enlazadas, algoritmos de ordenamiento y búsqueda binaria indexada.</p>
+          <button class="btn-link open-modal" data-project="datacore">Ver arquitectura y código →</button>
+        </article>
+
+        <article class="card project-card" data-category="dev" data-project="python-auto">
+          <span class="tag">Python · pandas · openpyxl</span>
+          <h3>Automatización de Reportes y Conciliación</h3>
+          <p>Scripts en Python para limpiar, conciliar y generar reportes corporativos en Excel reduciendo tiempos de captura manual.</p>
+          <button class="btn-link open-modal" data-project="python-auto">Ver arquitectura y código →</button>
+        </article>
+
+        <article class="card project-card" data-category="web" data-project="cicd-web">
+          <span class="tag">GitHub Actions · Netlify · HTTP</span>
+          <h3>Portafolio con CI/CD y Hardening HTTP</h3>
+          <p>Arquitectura modular desplegada automáticamente con validación en GitHub Actions y cabeceras de seguridad CSP/HSTS.</p>
+          <button class="btn-link open-modal" data-project="cicd-web">Ver arquitectura y código →</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- STACK TÉCNICO -->
+    <section id="stack" class="section container">
+      <h2>Stack Técnico</h2>
+      <div class="stack-grid">
+        <div class="card">
+          <h3>Sistemas &amp; Redes </h3>
+          <ul class="pill-list">
+            <li>Linux (Ubuntu / CentOS / Arch)</li>
+            <li>Windows Server</li>
+            <li>SSH &amp; Hardening</li>
+            <li>TCP/IP &amp; DNS</li>
+            <li>VirtualBox</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Cloud, DevOps &amp; Seguridad</h3>
+          
+          <ul class="pill-list">
+            <li>Docker</li>
+            <li>Git &amp; GitHub Actions</li>
+            <li>Netlify</li>
+            <li>Análisis de Logs</li>
+            <li>HTTP Security Headers</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Programación &amp; Automatización</h3>
+          <ul class="pill-list">
+            <li>Python (pandas, openpyxl)</li>
+            <li>Bash &amp; PowerShell</li>
+            <li>C# / C++</li>
+            <li>SQL</li>
+            <li>HTML / CSS / JS</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Operación Corporativa</h3>
+          <ul class="pill-list">
+            <li>ServiceNow</li>
+            <li>Microsoft 365 &amp; Lists</li>
+            <li>Soporte L1/L2</li>
+            <li>Documentación Técnica</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCIA -->
+    <section id="experiencia" class="section container">
+      <h2>Experiencia &amp; Formación</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-date">2026 — Actualidad</span>
+          <h3>IT Support Intern · Entorno Corporativo</h3>
+          <p>Resolución de tickets en ServiceNow, soporte de hardware y Microsoft 365, y diseño de herramientas internas de seguimiento operativo.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-date">2026</span>
+          <h3>GCI World (AI &amp; Data Science) · University of Tokyo</h3>
+          <p>Programa global enfocado en análisis de datos, modelado y resolución de problemas con Python.</p>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-date">En curso</span>
+          <h3>Ingeniería en Sistemas Computacionales · UNITEC</h3>
+          <p>Enfoque en administración de sistemas operativos, redes, calidad de software y seguridad informática.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="section container">
+      <div class="card contact-card">
+        <h2>Contacto</h2>
+        <p class="muted">¿Buscas a alguien para tu equipo de DevOps, SysAdmin o Blue Team? Escríbeme directo.</p>
+        <form name="contacto-portafolio" method="POST" data-netlify="true" class="contact-form">
+          <input type="hidden" name="form-name" value="contacto-portafolio" />
+          <div class="form-row">
+            <label for="name">Nombre</label>
+            <input type="text" id="name" name="name" required placeholder="Tu nombre o empresa" />
+          </div>
+          <div class="form-row">
+            <label for="email">Correo</label>
+            <input type="email" id="email" name="email" required placeholder="nombre@empresa.com" />
+          </div>
+          <div class="form-row">
+            <label for="message">Mensaje</label>
+            <textarea id="message" name="message" rows="4" required placeholder="Cuéntame sobre el puesto o proyecto..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>© <span id="year"></span> Ian Herrera Bermudez · Desplegado con GitHub &amp; Netlify</p>
+  </footer>
+
+  <!-- MODAL DE PROYECTOS -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Cerrar ventana">&times;</button>
+      <span class="tag" id="modal-tag"></span>
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc"></p>
+      <pre><code id="modal-code"></code></pre>
+      <div class="modal-actions">
+        <a href="#" id="modal-repo" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Ver repositorio en GitHub</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
