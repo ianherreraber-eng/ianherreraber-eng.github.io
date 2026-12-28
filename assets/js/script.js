@@ -105,15 +105,18 @@ df.to_excel("reporte_limpio.xlsx", index=False)`,
     repo: 'https://github.com/ianherreraber-eng'
   },
   'cicd-web': {
-    tag: 'GitHub Actions · Netlify · HTTP',
+    tag: 'GitHub Actions · Netlify · HTTP Security',
     title: 'Portafolio con CI/CD y Hardening HTTP',
-    desc: 'Sitio estático modular con validación automática en cada push y cabeceras de seguridad CSP, HSTS y X-Frame-Options.',
-    code: `[[headers]]
+    desc: 'Arquitectura web estática y modular sin frameworks pesados, con terminal interactiva protegida contra XSS (textContent), pipeline de validación en GitHub Actions y despliegue automático en Netlify con cabeceras de seguridad endurecidas.',
+    code: `# Cabeceras de seguridad en netlify.toml
+[[headers]]
   for = "/*"
   [headers.values]
     X-Frame-Options = "DENY"
-    X-Content-Type-Options = "nosniff"`,
-    repo: 'https://github.com/ianherreraber-eng'
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"`,
+    repo: 'https://github.com/ianherreraber-eng/TU_REPO_PORTAFOLIO'
   }
 };
 
