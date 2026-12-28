@@ -171,3 +171,11 @@ modal.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeModal();
 });
+const msgInput = document.getElementById('message');
+const charCount = document.getElementById('char-count');
+
+if (msgInput && charCount) {
+  msgInput.addEventListener('input', () => {
+    charCount.textContent = `${msgInput.value.length} / 1500`;
+  });
+}
