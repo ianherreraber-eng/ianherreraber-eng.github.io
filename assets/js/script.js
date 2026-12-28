@@ -96,12 +96,20 @@ public Record? FindById(int targetId)
     repo: 'https://github.com/ianherreraber-eng/Data_Core'
   },
   'python-auto': {
-    tag: 'Python · pandas · openpyxl',
+    tag: 'Python · pandas · openpyxl · ETL',
     title: 'Automatización de Reportes y Conciliación',
-    desc: 'Pipeline en Python que cruza hojas de cálculo, detecta discrepancias y exporta reportes formateados listos para entrega.',
+    desc: 'Flujo automatizado en Python para procesos de auditoría y conciliación operativa. Normaliza claves y tipos de datos entre múltiples fuentes Excel, ejecuta cruces relacionales (left/outer join) para aislar registros faltantes o duplicados y exporta reportes limpios listos para entrega.',
     code: `import pandas as pd
-df = pd.read_excel("entrada.xlsx").drop_duplicates()
-df.to_excel("reporte_limpio.xlsx", index=False)`,
+
+# Normalización de claves y cruce de fuentes
+base = pd.read_excel("inventario_base.xlsx")
+proveedor = pd.read_excel("reporte_externo.xlsx")
+
+base["clave"] = base["clave"].astype(str).str.strip()
+proveedor["clave"] = proveedor["clave"].astype(str).str.strip()
+
+conciliado = base.merge(proveedor, on="clave", how="outer", indicator=True)
+conciliado.to_excel("reporte_conciliado.xlsx", index=False)`,
     repo: 'https://github.com/ianherreraber-eng'
   },
   'cicd-web': {
