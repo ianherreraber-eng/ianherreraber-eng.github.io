@@ -30,4 +30,4 @@ El sitio aplica hardening a nivel de servidor mediante `netlify.toml`, inyectand
 
 Verificación rápida desde terminal:
 ```bash
-curl -I [https://ian-herrera.netlify.app/](https://ian-herrera.netlify.app/)
+curl -I https://ian-herrera.netlify.app/

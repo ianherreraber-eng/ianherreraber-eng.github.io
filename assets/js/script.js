@@ -9,8 +9,8 @@ const terminalOutput = document.getElementById('terminal-output');
 const COMMANDS = {
   help: 'Comandos: whoami, stack, projects, contact, clear',
   whoami: 'Ian Herrera Bermudez — Ing. en Sistemas | Cloud DevOps & Blue Team',
-  stack: 'Linux, Docker, GitHub Actions, Python (pandas), Bash, C#, ServiceNow',
-  projects: '1) Home Lab Linux  2) DataCore Engine (C#)  3) Python Automation  4) CI/CD Web',
+  stack: 'Linux, Bash, Docker, UFW/Fail2Ban, GitHub Actions, Python, C#, ServiceNow',
+  projects: '1) Home Lab IaC (OptiPlex 780)  2) DataCore Engine (C#)  3) Python ETL  4) CI/CD Web',
   contact: 'Usa el formulario de abajo o conecta vía GitHub / LinkedIn.'
 };
 
