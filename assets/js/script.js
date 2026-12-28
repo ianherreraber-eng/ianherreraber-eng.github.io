@@ -77,11 +77,22 @@ services:
     repo: 'https://github.com/ianherreraber-eng/homelab-optiplex780'
   },
   datacore: {
-    tag: 'C# · Estructuras de Datos',
+    tag: 'C# · .NET · Estructuras de Datos',
     title: 'DataCore Engine v4.0',
-    desc: 'Motor de base de datos en memoria desarrollado en C# con listas enlazadas simples, ordenamiento personalizado y búsqueda binaria indexada.',
-    code: `// Búsqueda binaria sobre índice ordenado
-int idx = engine.BinarySearchIndex(targetId);`,
+    desc: 'Motor de base de datos en memoria construido en C# sin colecciones genéricas prefabricadas. Implementa listas enlazadas simples para almacenamiento dinámico, algoritmos de ordenamiento personalizados y búsqueda binaria sobre índices ordenados para consultas en tiempo O(log n).',
+    code: `// Consulta indexada en O(log n) sobre registros ordenados
+public Record? FindById(int targetId)
+{
+    int left = 0, right = _index.Length - 1;
+    while (left <= right)
+    {
+        int mid = left + (right - left) / 2;
+        if (_index[mid].Id == targetId) return _index[mid];
+        if (_index[mid].Id < targetId) left = mid + 1;
+        else right = mid - 1;
+    }
+    return null;
+}`,
     repo: 'https://github.com/ianherreraber-eng/Data_Core'
   },
   'python-auto': {
