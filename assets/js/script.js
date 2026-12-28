@@ -82,7 +82,7 @@ services:
     desc: 'Motor de base de datos en memoria desarrollado en C# con listas enlazadas simples, ordenamiento personalizado y búsqueda binaria indexada.',
     code: `// Búsqueda binaria sobre índice ordenado
 int idx = engine.BinarySearchIndex(targetId);`,
-    repo: 'https://github.com/ianherreraber-eng'
+    repo: 'https://github.com/ianherreraber-eng/Data_Core'
   },
   'python-auto': {
     tag: 'Python · pandas · openpyxl',
