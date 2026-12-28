@@ -100,9 +100,9 @@
         </article>
 
         <article class="card project-card" data-category="dev" data-project="python-auto">
-          <span class="tag">Python · pandas · openpyxl</span>
+          <span class="tag">Python · pandas · openpyxl · ETL</span>
           <h3>Automatización de Reportes y Conciliación</h3>
-          <p>Scripts en Python para limpiar, conciliar y generar reportes corporativos en Excel reduciendo tiempos de captura manual.</p>
+          <p>Pipeline en Python para normalizar, cruzar inventarios y detectar discrepancias en archivos Excel, generando reportes formateados sin captura manual.</p>
           <button class="btn-link open-modal" data-project="python-auto">Ver arquitectura y código →</button>
         </article>
 
@@ -187,17 +187,17 @@
         <form name="contacto-portafolio" method="POST" data-netlify="true" class="contact-form">
           <input type="hidden" name="form-name" value="contacto-portafolio" />
           <div class="form-row">
-            <label for="name">Nombre</label>
-            <input type="text" id="name" name="name" required placeholder="Tu nombre o empresa" />
-          </div>
-          <div class="form-row">
-            <label for="email">Correo</label>
-            <input type="email" id="email" name="email" required placeholder="nombre@empresa.com" />
-          </div>
-          <div class="form-row">
-            <label for="message">Mensaje</label>
-            <textarea id="message" name="message" rows="4" required placeholder="Cuéntame sobre el puesto o proyecto..."></textarea>
-          </div>
+          <label for="name">Nombre</label>
+          <input type="text" id="name" name="name" maxlength="100" required placeholder="Tu nombre o empresa" />
+        </div>
+        <div class="form-row">
+          <label for="email">Correo</label>
+          <input type="email" id="email" name="email" maxlength="120" required placeholder="nombre@empresa.com" />
+        </div>
+        <div class="form-row">
+          <label for="message">Mensaje</label>
+          <textarea id="message" name="message" rows="4" maxlength="1500" required placeholder="Cuéntame sobre el puesto o proyecto..."></textarea>
+        </div>
           <button type="submit" class="btn btn-primary">Enviar mensaje</button>
         </form>
       </div>
