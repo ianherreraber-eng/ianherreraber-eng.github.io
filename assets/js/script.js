@@ -116,7 +116,7 @@ df.to_excel("reporte_limpio.xlsx", index=False)`,
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"`,
-    repo: 'https://github.com/ianherreraber-eng/TU_REPO_PORTAFOLIO'
+    repo: 'https://github.com/ianherreraber-eng/ianherreraber-eng.github.io'
   }
 };
 
