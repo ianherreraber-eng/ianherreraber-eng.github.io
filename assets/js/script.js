@@ -60,14 +60,21 @@ filterBtns.forEach((btn) => {
 // --- 3. MODAL DE DETALLE TÉCNICO ---
 const PROJECTS_DATA = {
   homelab: {
-    tag: 'Linux · Docker · Blue Team',
-    title: 'Home Lab & Hardening en Linux',
-    desc: 'Servidor local dedicado para pruebas de administración Linux, contenedores Docker, respaldos programados con cron y endurecimiento de acceso SSH.',
-    code: `# Ejemplo de hardening básico en /etc/ssh/sshd_config
-PermitRootLogin no
-PasswordAuthentication no
-MaxAuthTries 3`,
-    repo: 'https://github.com/ianherreraber-eng'
+    tag: 'Linux · Docker · Python · GitHub Actions',
+    title: 'Home Lab IaC & Hardening — OptiPlex 780',
+    desc: 'Servidor headless en hardware reciclado (3 GB RAM) automatizado con scripts modulares en Bash, hardening de SSH/UFW/Fail2Ban, contenedores Docker con límites estrictos (<400 MB), monitoreo en Python puro con alertas por webhook de Discord vía Cron y pipeline CI (ShellCheck + Docker Compose).',
+    code: `# Stack ligero con límites de RAM (docker-compose.yml)
+services:
+  uptime-kuma:
+    mem_limit: 256m
+  dozzle:
+    mem_limit: 64m
+  nginx:
+    mem_limit: 64m
+
+# Monitoreo automatizado vía /etc/cron.d/homelab-healthcheck
+*/30 * * * * python3 scripts/monitoring/healthcheck.py`,
+    repo: 'https://github.com/ianherreraber-eng/homelab-optiplex780'
   },
   datacore: {
     tag: 'C# · Estructuras de Datos',
