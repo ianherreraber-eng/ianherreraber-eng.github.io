@@ -110,7 +110,7 @@ proveedor["clave"] = proveedor["clave"].astype(str).str.strip()
 
 conciliado = base.merge(proveedor, on="clave", how="outer", indicator=True)
 conciliado.to_excel("reporte_conciliado.xlsx", index=False)`,
-    repo: 'https://github.com/ianherreraber-eng'
+    repo: null
   },
   'cicd-web': {
     tag: 'GitHub Actions · Netlify · HTTP Security',
@@ -140,8 +140,20 @@ document.querySelectorAll('.open-modal').forEach((btn) => {
     document.getElementById('modal-title').textContent = data.title;
     document.getElementById('modal-desc').textContent = data.desc;
     document.getElementById('modal-code').textContent = data.code;
-    document.getElementById('modal-repo').href = data.repo;
-
+    const repoBtn = document.getElementById('modal-repo');
+    if (data.repo) {
+      repoBtn.href = data.repo;
+      repoBtn.textContent = 'Ver repositorio en GitHub';
+      repoBtn.className = 'btn btn-primary';
+      repoBtn.style.pointerEvents = 'auto';
+      repoBtn.setAttribute('target', '_blank');
+    } else {
+      repoBtn.removeAttribute('href');
+      repoBtn.textContent = 'Código privado (entorno corporativo)';
+      repoBtn.className = 'btn btn-ghost';
+      repoBtn.style.pointerEvents = 'none';
+      repoBtn.removeAttribute('target');
+    }
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
   });
