@@ -184,8 +184,11 @@
       <div class="card contact-card">
         <h2>Contacto</h2>
         <p class="muted">¿Buscas a alguien para tu equipo de DevOps, SysAdmin o Blue Team? Escríbeme directo.</p>
-        <form name="contacto-portafolio" method="POST" data-netlify="true" class="contact-form">
-          <input type="hidden" name="form-name" value="contacto-portafolio" />
+        <form name="contacto-portafolio" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="contact-form">
+        <input type="hidden" name="form-name" value="contacto-portafolio" />
+        <p hidden>
+          <label>No llenar si eres humano: <input name="bot-field" /></label>
+        </p>
           <div class="form-row">
           <label for="name">Nombre</label>
           <input type="text" id="name" name="name" maxlength="100" required placeholder="Tu nombre o empresa" />
